@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.spruthub.env
+.spruthub.env.*
+/secrets/
+/spruthub-exporter
+/bin/
+/dist/

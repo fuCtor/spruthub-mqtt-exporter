@@ -1,0 +1,28 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.5'
+          cache-dependency-path: go.sum
+      - name: Check Go code
+        run: |
+          go vet -mod=readonly ./...
+          go test -mod=readonly -race ./...
+      - name: Test MQTT reconnect
+        env:
+          SPRUTHUB_TEST_DOCKER: '1'
+        run: go test -mod=readonly -count=1 -v ./internal/mqtt
+      - name: Build Docker image
+        run: docker build --tag spruthub-exporter:ci .
