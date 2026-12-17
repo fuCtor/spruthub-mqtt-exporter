@@ -17,6 +17,16 @@ docker run --rm --name spruthub-exporter --read-only --cap-drop=ALL \
 
 В шаблоне указан брокер на хосте Docker. Настройте `MQTT_URL` в `.env`, если брокер слушает по другому адресу. Для брокера в другом контейнере подключите экспортер к общей сети через `--network` и укажите имя брокера в этой сети.
 
+### Образы в GitHub Container Registry
+
+После отправки тега вида `v1.2.3` GitHub Actions запускает тесты и публикует образ для `linux/amd64` и `linux/arm64`. Версия образа совпадает с Git-тегом. Для опубликованной версии выполните команду, подставив её тег.
+
+```sh
+docker pull ghcr.io/fuctor/spruthub-mqtt-exporter:v1.2.3
+```
+
+Для запуска подставьте полный адрес с тегом вместо `spruthub-exporter` в команде `docker run` выше. При первой публикации пакет GHCR получает приватную видимость. Владелец может открыть публичный доступ в настройках пакета. [Документация GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
+
 ## Запуск бинарника
 
 Нужен Go 1.26 или новее. Адрес в примере подходит для брокера, который слушает на той же машине. Остальные настройки передаются через переменные окружения.

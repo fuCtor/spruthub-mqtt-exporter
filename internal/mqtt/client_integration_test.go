@@ -1,6 +1,7 @@
 package mqtt_test
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"io"
@@ -31,9 +32,12 @@ func TestMosquittoReconnect(t *testing.T) {
 		t.Helper()
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		defer cancel()
-		out, err := exec.CommandContext(ctx, "docker", args...).CombinedOutput()
+		cmd := exec.CommandContext(ctx, "docker", args...)
+		var stderr bytes.Buffer
+		cmd.Stderr = &stderr
+		out, err := cmd.Output()
 		if err != nil {
-			t.Fatalf("docker %v: %v: %s", args, err, out)
+			t.Fatalf("docker %v: %v\nstdout: %s\nstderr: %s", args, err, out, stderr.String())
 		}
 		return strings.TrimSpace(string(out))
 	}
