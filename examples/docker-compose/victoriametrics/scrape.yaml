@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 30s
+
+scrape_configs:
+  - job_name: spruthub
+    static_configs:
+      - targets: ["spruthub-exporter:9101"]

@@ -4,6 +4,8 @@
 
 ## Запуск в Docker
 
+Для запуска вместе с Grafana и VictoriaMetrics используйте [пример Docker Compose](examples/docker-compose/README.md).
+
 Выполните из корня репозитория.
 
 ```sh

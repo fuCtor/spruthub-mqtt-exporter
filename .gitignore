@@ -7,3 +7,4 @@
 /spruthub-exporter
 /bin/
 /dist/
+/examples/docker-compose/mqtt.env

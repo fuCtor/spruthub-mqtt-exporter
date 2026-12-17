@@ -1,0 +1,42 @@
+name: spruthub-example
+
+services:
+  grafana:
+    image: grafana/grafana:13.4.0
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/victoria.yaml:/etc/grafana/provisioning/datasources/victoria.yaml:ro
+      - ./grafana/dashboards.yaml:/etc/grafana/provisioning/dashboards/spruthub.yaml:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+
+  victoria:
+    image: victoriametrics/victoria-metrics:v1.158.0
+    command:
+      - -storageDataPath=/storage
+      - -promscrape.config=/etc/vm/scrape.yaml
+    ports:
+      - "127.0.0.1:8429:8428"
+    volumes:
+      - victoria-data:/storage
+      - ./victoriametrics/scrape.yaml:/etc/vm/scrape.yaml:ro
+
+  spruthub-exporter:
+    build:
+      context: ../..
+    env_file:
+      - mqtt.env.example
+      - path: mqtt.env
+        required: false
+        format: raw
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  grafana-data:
+  victoria-data:
